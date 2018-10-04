@@ -1,4 +1,4 @@
-Welcome to the SupportService wiki!
+### Welcome to the SupportService wiki!
 
 This is an ongoing document reflecting the usage of the SupportService Demo Site. 
 
