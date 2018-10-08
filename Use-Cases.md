@@ -163,3 +163,29 @@ Notice how we are setting different logging levels based on the hostname, IP,
 and type. Along with serving an entirely different logging level for everything else.
 
 ## Release Management
+
+### Display Widgets
+This was the first feature flag implemented in SupportService! While on the home page, enabling this feature flag flag will display widgets for 
+
+### Try It Out
+You can try this out with the following steps.
+
+1. In LaunchDarkly, create a new boolean feature flag called 'display-map-view'
+2. Under the feature flag targeting rules select "false" as the variation to serve when targeting is turned off.
+3. Turn on targeting. You will now see that the widgets being displayed on the home page.
+4. Turn off targeting. You will now see that the widgets are not being displayed on the home page.
+
+#### How It Works
+
+This feature flag is utilizing several different features of our SDK as implemented. This is using a combination of our backend python SDK and Javascript SDK as well. The structure of our document is as follows: base --> index --> footer. We are initializing the Javascript SDK in the base file and also bootstrapping the values for the user from the Python SDK. This is comprised of 3 the following components:
+
+'base.html'
+```javascript
+var ldclient = LDClient.initialize("{{ LD_FRONTEND_KEY }}", {{ user | safe }}, options = {
+                bootstrap: {{ all_flags | safe }}                
+            });
+```
+
+'index.html'
+
+'footer.html'
