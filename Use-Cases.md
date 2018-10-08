@@ -164,7 +164,7 @@ and type. Along with serving an entirely different logging level for everything 
 
 ## Release Management
 
-### Display Widgets
+### Display Widgets (IN PROGRESS)
 This was the first feature flag implemented in SupportService! While on the home page, enabling this feature flag flag will display widgets for 
 
 ### Try It Out
@@ -187,5 +187,21 @@ var ldclient = LDClient.initialize("{{ LD_FRONTEND_KEY }}", {{ user | safe }}, o
 ```
 
 'index.html'
+```html
+<div id="widgets" class="row" style="display:none">
+```
 
-'footer.html'
+'partials/footer.html'
+```javascript
+       var displayWidget = document.getElementById('widgets');
+       var renderButton = function() {
+           var showFeature = ldclient.variation("show-widgets", false);
+   
+           if (showFeature) {
+               displayWidget.style.display = "block";
+           } else {
+               displayWidget.style.display = "none";
+           }
+       }
+```
+
