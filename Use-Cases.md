@@ -165,7 +165,7 @@ and type. Along with serving an entirely different logging level for everything 
 ## Release Management
 
 ### Display Widgets (IN PROGRESS)
-This is a great implementation of a front end feature flag that can be accessed from the home page. When enabled, it will be display widgets for comments, tasks, and tickets. It will dynamically update the page and show the widgets to the user, without requiring them to refresh the page.
+This is a great implementation of a front end feature flag that can be accessed from the home page. When enabled, it will display widgets for comments, tasks, and tickets. It will dynamically update the page and show the widgets to the user, without requiring them to refresh the page.
 
 ### Try It Out
 You can try this out with the following steps.
@@ -179,19 +179,19 @@ You can try this out with the following steps.
 
 This feature flag has been implemented using both our python SDK + our Javascript SDK. As part of the setup, we are bootstrapping the values from the backend to the front end. This is implemented across the following files:
 
-'base.html' - This where we are initializing the Javascript SDK for the given user. The initial set of feature flag values are bootstrapped from the Python SDK.
+`base.html` - This where we are initializing the Javascript SDK for the given user. The initial set of feature flag values are bootstrapped from the Python SDK (being passed in from jinja).
 ```javascript
 var ldclient = LDClient.initialize("{{ LD_FRONTEND_KEY }}", {{ user | safe }}, options = {
                 bootstrap: {{ all_flags | safe }}                
             });
 ```
 
-'index.html' - This is the HTML that is dynamically appearing/disappearing based on the state of the feature flag. When the page initially loads, this section is not being displayed as indicated by the attribute 'style="display:none"'
+`index.html` - This is the HTML that is dynamically appearing/disappearing based on the state of the feature flag. When the page initially loads, this section is not being displayed as indicated by the attribute `style="display:none"`
 ```html
 <div id="widgets" class="row" style="display:none">
 ```
 
-'partials/footer.html' - The footer is where we are targeting the 
+`partials/footer.html` - The footer is where the logic is taking place to control when the widgets appear/disappear. We are grabbing the div element for the widgets and tying it to the variable `displayWidget`. The variable `renderButton` is then responsible for calling the function to determine whether or not the widgets are being displayed. The way we trigger the function is by subscribing to feature flag changes so that when an update to the flag has been made, it `renderButton` is called. 
 ```javascript
        var displayWidget = document.getElementById('widgets');
        var renderButton = function() {
@@ -203,5 +203,9 @@ var ldclient = LDClient.initialize("{{ LD_FRONTEND_KEY }}", {{ user | safe }}, o
                displayWidget.style.display = "none";
            }
        }
+...
+       ldclient.on('change', function() {
+           renderButton();
+       });
 ```
 
