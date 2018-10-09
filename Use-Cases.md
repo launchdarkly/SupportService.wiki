@@ -165,7 +165,7 @@ and type. Along with serving an entirely different logging level for everything 
 ## Release Management
 
 ### Display Widgets (IN PROGRESS)
-This was the first feature flag implemented in SupportService! While on the home page, enabling this feature flag flag will display widgets for 
+This is a great implementation of a front end feature flag that can be accessed from the home page. When enabled, it will be display widgets for comments, tasks, and tickets. It will dynamically update the page and show the widgets to the user, without requiring them to refresh the page.
 
 ### Try It Out
 You can try this out with the following steps.
@@ -177,21 +177,21 @@ You can try this out with the following steps.
 
 #### How It Works
 
-This feature flag is utilizing several different features of our SDK as implemented. This is using a combination of our backend python SDK and Javascript SDK as well. The structure of our document is as follows: base --> index --> footer. We are initializing the Javascript SDK in the base file and also bootstrapping the values for the user from the Python SDK. This is comprised of 3 the following components:
+This feature flag has been implemented using both our python SDK + our Javascript SDK. As part of the setup, we are bootstrapping the values from the backend to the front end. This is implemented across the following files:
 
-'base.html'
+'base.html' - This where we are initializing the Javascript SDK for the given user. The initial set of feature flag values are bootstrapped from the Python SDK.
 ```javascript
 var ldclient = LDClient.initialize("{{ LD_FRONTEND_KEY }}", {{ user | safe }}, options = {
                 bootstrap: {{ all_flags | safe }}                
             });
 ```
 
-'index.html'
+'index.html' - This is the HTML that is dynamically appearing/disappearing based on the state of the feature flag. When the page initially loads, this section is not being displayed as indicated by the attribute 'style="display:none"'
 ```html
 <div id="widgets" class="row" style="display:none">
 ```
 
-'partials/footer.html'
+'partials/footer.html' - The footer is where we are targeting the 
 ```javascript
        var displayWidget = document.getElementById('widgets');
        var renderButton = function() {
