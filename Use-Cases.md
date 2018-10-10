@@ -250,21 +250,3 @@ def updateTheme(theme):
 </li>
 {% endif %}
 ```
-
-`partials/footer.html` - The footer is where the logic is taking place to control when the widgets appear/disappear. We are grabbing the div element for the widgets and tying it to the variable `displayWidget`. The variable `renderButton` is then responsible for calling the function to determine whether or not the widgets are being displayed. The way we trigger the function is by subscribing to feature flag changes so that when an update to the flag has been made, `renderButton` is called. 
-```javascript
-       var displayWidget = document.getElementById('widgets');
-       var renderButton = function() {
-           var showFeature = ldclient.variation("show-widgets", false);
-   
-           if (showFeature) {
-               displayWidget.style.display = "block";
-           } else {
-               displayWidget.style.display = "none";
-           }
-       }
-...
-       ldclient.on('change', function() {
-           renderButton();
-       });
-```
