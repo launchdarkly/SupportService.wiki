@@ -1,16 +1,3 @@
-
-
-## Contents
-### [Operational Use Cases](#operational)
-* [Disable Cache Dynamically](#disable-cache-dynamically)
-* [Change Logging Level Dynamically](#change-logging-level-dynamically)
-
-### [Release Management Use Cases](#release-management)
-* [Display Widgets](#display-widgets)
-* [Dark Theme](#dark-theme)
-* [ChatBox](#chatbox)
-
-
 ## Operational 
 
 ### Disable Cache Dynamically
