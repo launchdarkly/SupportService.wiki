@@ -1,4 +1,4 @@
-Run book for Feature Flagging use cases in the SupportService project 
+
 
 ## Contents
 ### [Operational Use Cases](#operational)
