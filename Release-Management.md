@@ -1,5 +1,3 @@
-## Release Management
-
 ### Display Widgets
 This is a great implementation of a front end feature flag that can be accessed from the home page. When enabled, it will display widgets for comments, tasks, and tickets. It will dynamically update the page and show the widgets to the user, without requiring them to refresh the page.
 
