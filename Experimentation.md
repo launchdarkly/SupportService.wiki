@@ -1,5 +1,5 @@
 ### NPS Survey
-This feature flag will alternate between 2 different styles of an NPS survey. The idea behind this is a fictional scenario in which we are trying to determine what layout is more effective, that will ultimately lead to a higher completion rate. Refreshing the page and clicking anywhere inside of the table, will randomly choose between 2 styles to display for the user.
+This feature flag will alternate between 2 different styles of an NPS survey. The idea behind this fictional scenario is we are presenting users with one of two versions for an NPS survey and we want to measure which layout is more effective. We want to track what has a higher completion rate. Refreshing the page and clicking anywhere inside of the table, will randomly choose between 2 styles to display for the user.
 
 #### Try It Out
 You can try this out with the following steps.
