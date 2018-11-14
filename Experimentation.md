@@ -14,8 +14,20 @@ You can try this out with the following steps.
 
 The way A/B testing works within LaunchDarkly, users can only convert 1 time once the goal is setup. This creates an issues as the logged in user can only convert one time and wouldnt make for a very exciting demo. As a result, we ended up adding the ability to add a random user for the route so that we could trigger multiple completions. This is implemented across the following files:
 
+`models.py` - This method was created to randomly generate a new user whenever the experiments route is called.
+```python
+def get_random_ld_user(self):
+    user = {'key': str(uuid.uuid1())}
+    return user
+```
 
-
+`routes.py` - the experiments route is used to handle the loading of the experiments page. Important thing to note is the variable random_user that is utilizing get_random_ld_user
+```python
+@core.route('/experiments')
+def experiments():
+    ....
+    random_user = current_user.get_random_ld_user()
+```
 
 `base.html` - This where we are initializing the Javascript SDK for the given user. The initial set of feature flag values are bootstrapped from the Python SDK (being passed in from jinja).
 ```javascript
