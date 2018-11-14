@@ -1,4 +1,4 @@
-### NPS Survey Style
+### NPS Survey
 This feature flag will alternate between 2 different styles of an NPS survey. The idea behind this is a fictional scenario in which we are trying to determine what layout is more effective, that will ultimately lead to a higher completion rate. Refreshing the page and clicking anywhere inside of the table, will randomly choose between 2 styles to display for the user.
 
 #### Try It Out
@@ -29,32 +29,18 @@ def experiments():
     random_user = current_user.get_random_ld_user()
 ```
 
-`base.html` - This where we are initializing the Javascript SDK for the given user. The initial set of feature flag values are bootstrapped from the Python SDK (being passed in from jinja).
+`default/exp.html` - We are controlling the layout that is displayed by using {{ if show_nps }}, that alternates between 2 different styles. In the footer, we are using javascript to perform the goal conversion. The first thing we do is change the user context so that it uses the random user that is generated (rather than the actual user that is logged into SupportService). We then dynamically add an event listener to the "Done" button, based on the one that is being displayed to the random user. Finally, if they click done it will register as a conversion and it will increment for the variation within the feature flag.
 ```javascript
-var ldclient = LDClient.initialize("{{ LD_FRONTEND_KEY }}", {{ user | safe }}, options = {
-                bootstrap: {{ all_flags | safe }}                
-            });
-```
+    ldclient.identify({{ random_user | safe }}, null, function() {
+        console.log("New user's flags available");
+    });
+    
+    get_nps = document.getElementById("style_a") == null?document.getElementById("style_b") : document.getElementById("style_a")
 
-`index.html` - This is the HTML that is dynamically appearing/disappearing based on the state of the feature flag. When the page initially loads, this section is not being displayed as indicated by the attribute `style="display:none"`
-```html
-<div id="widgets" class="row" style="display:none">
-```
+    get_nps.addEventListener('click', function() {
+        ldclient.track('nps-completed');
+        console.log("Track Event Sent to LD");
+    });
 
-`partials/footer.html` - The footer is where the logic is taking place to control when the widgets appear/disappear. We are grabbing the div element for the widgets and tying it to the variable `displayWidget`. The variable `renderButton` is then responsible for calling the function to determine whether or not the widgets are being displayed. The way we trigger the function is by subscribing to feature flag changes so that when an update to the flag has been made, `renderButton` is called. 
-```javascript
-       var displayWidget = document.getElementById('widgets');
-       var renderButton = function() {
-           var showFeature = ldclient.variation("show-widgets", false);
-   
-           if (showFeature) {
-               displayWidget.style.display = "block";
-           } else {
-               displayWidget.style.display = "none";
-           }
-       }
-...
-       ldclient.on('change', function() {
-           renderButton();
-       });
+    ldclient.flush();
 ```
