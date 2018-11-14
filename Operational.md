@@ -1,5 +1,3 @@
-## Operational 
-
 ### Disable Cache Dynamically
 There is a [famous quote](https://martinfowler.com/bliki/TwoHardThings.html) in computer science. 
 
