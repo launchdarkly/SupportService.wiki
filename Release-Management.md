@@ -79,7 +79,7 @@ def updateTheme(theme):
     db.session.commit()
 ```
 
-`base.html` - Here we are checking to see if show_beta is set to true and if that is the case then we will display the button for the user. Else, the user will not see the option.
+`nav.html` - Here we are checking to see if show_beta is set to true and if that is the case then we will display the button for the user. Else, the user will not see the option.
 ```html
 {% if show_beta %}
 <li><a href="{{ url_for('core.index', theme='dark') }}"><i class="fa fa-adjust fa-fw"></i> Dark Theme</a>
