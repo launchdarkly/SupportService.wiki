@@ -12,7 +12,7 @@ You can try this out with the following steps.
 
 #### How It Works
 
-The way A/B testing works within LaunchDarkly, users can only convert 1 time once the goal is setup. This creates an issues as the logged in user can only convert one time and wouldnt make for a very exciting demo. As a result, we ended up adding the ability to add a random user for the route so that we could trigger multiple completions. This is implemented across the following files:
+The way A/B testing works within LaunchDarkly, users can convert one 1 time. This creates an issues as the logged in user can only convert one time and wouldn't make for a very exciting demo. As a result, we ended up adding the ability to add a random user for the route so that we could trigger multiple completions. This is implemented across the following files:
 
 `models.py` - This method was created to randomly generate a new user whenever the experiments route is called.
 ```python
